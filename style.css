@@ -1,0 +1,66 @@
+/* Basic page centering */
+body {
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #1a1a1a;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+}
+.btn-composite {
+    /* 1. Dimensions and Typography */
+    padding: 20px 40px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: white;
+    cursor: pointer;
+
+    /* 2.Colors and 3D Shadow */
+    background-color: #f1c40f; /* Yellow/Gold */
+    border: none;
+    border-radius: 12px;
+    position: relative;
+
+    /* The "3D side" of the button */
+    box-shadow: 0 9px #c29d0b;
+
+    /* 3. Shine Container */
+    overflow: hidden; /* Keeps the shine inside the button */
+    transition: all 0.2s ease;
+    outline: none;
+}
+/* The Shine Effect (pseudo-element) */
+.btn-composite ::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%; /*Start way off to the left */
+    width: 50%;
+    height: 100%;
+    background: Linear-gradient (
+        to right, transparent , rgba (255,255,255,0.6), transparent
+    );
+    transform: skewX(-30deg);
+    transform: 0.6s;
+}
+/*HOVER STATE: Trigger the Shine */
+.btn-composite:hover {
+    background-color: #f39c12; /* Slightly darker gold */
+}
+.btn-coposite:hover::before {
+    left: 150%; /*Move shine all the way across */
+}
+/* ACTIVE STATE: The 3D Press */
+.btn-composite:active {
+    /*Move the button down */
+    transform: translateY(6px);
+
+    /*Reduce shadow to match the movement (9px - 6px =3px) */
+    box-shadow: 0 3px #c29d0b;
+
+    /* Quickening the transition for the click makes it feel snappier */
+    transition: all 0.05s;
+
+}
